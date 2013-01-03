@@ -10,7 +10,8 @@ Library features:
 * correctness of the working of the library veryfied by [C Check](http://check.sourceforge.net/) - for unit tests and [Valgrind](http://valgrind.org/) for detecting memory leaks and profiling 
 
 This library depends on:
-* modified version of the libevent library [https://github.com/iantropov/libevent0](https://github.com/iantropov/libevent0)
+* libevent library with version < 2.0 [http://libevent.org/](http://libevent.org/)
+* addition to the libevent library [https://github.com/iantropov/libevent0](https://github.com/iantropov/libevent0)
 * library that implements WebSocket protocol [https://github.com/iantropov/libws](https://github.com/iantropov/libws)
 * OpenSSL library - for support encrypted connections
 
