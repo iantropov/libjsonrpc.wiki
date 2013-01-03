@@ -13,6 +13,5 @@ This library depends on:
 * libevent library with version < 2.0 [http://libevent.org/](http://libevent.org/)
 * addition to the libevent library [https://github.com/iantropov/libevent0](https://github.com/iantropov/libevent0)
 * library that implements WebSocket protocol [https://github.com/iantropov/libws](https://github.com/iantropov/libws)
-* OpenSSL library - for support encrypted connections
 
 How to use library - [Usage of libJSONRPC](https://github.com/iantropov/libjsonrpc/wiki/Usage-of-libjsonrpc)
