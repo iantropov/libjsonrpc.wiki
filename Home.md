@@ -1,9 +1,7 @@
 LibJSONRPC - it is the library that provide for applications additional interface - web-interface via JSON-RPC protocol.
 
-This library implements a JSON-RPC 2.0 ([JSON-RPC 2.0 specification](http://www.jsonrpc.org/specification))
-
 Library features:
-* full support of JSON-RPC 2.0 specification
+* full support of [JSON-RPC 2.0 specification](http://www.jsonrpc.org/specification)
 * asynchronous invoking of registered methods - this allows to made asynchronous calls in registered methods (e.g. asynchronous read/write operations) 
 * various kinds of transports for JSON-RPC payload data (HTTP, TCP or WebSocket)
 * flexible design of the library, that allow developers to implement and use their own transports
