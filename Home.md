@@ -4,6 +4,7 @@ This library implements a JSON-RPC 2.0 ([JSON-RPC 2.0 specification](http://www.
 
 Library features:
 * full support of JSON-RPC 2.0 specification
+* asynchronous invoking of registered methods - this allows to made asynchronous calls in registered methods (e.g. asynchronous read/write operations) 
 * various kinds of transports for JSON-RPC payload data (HTTP, TCP or WebSocket)
 * flexible design of the library, that allow developers to implement and use their own transports
 * fast parse by using FSMs - its compilied by Ragel ([Ragel State Machine Compiler](http://www.complang.org/ragel/))
