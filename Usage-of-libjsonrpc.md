@@ -1,6 +1,6 @@
 LibJSONRPC — it is the library that provide for applications additional interface — web-interface via JSON-RPC protocol.
 
-Its interface consists of three main parts :
+Its interface consists of three main parts:
 
 * [JSON functions](#1-json-functions)
 * [JSON-RPC functions](#2-json-rpc-functions)
@@ -69,19 +69,18 @@ This group consists of some helper functions.
 
 For dealing with JSON-RPC uses two structures
 
-`struct json_rpc;` — for save information about all callbacks, incoming requests and so on.
+- `struct json_rpc;` — to store information about all callbacks, incoming requests, and so on.
+- `struct json_rpc_request;` — to represent incoming JSON-RPC request.
 
-`struct json_rpc_request;` — for representation incoming JSON-RPC request
+`typedef void (*json_rpc_method)(struct json_rpc_request *req, struct json_object *obj, void *arg);` — it is a type of JSON-RPC registered methods (callbacks in implementation).
 
-`typedef void (*json_rpc_method)(struct json_rpc_request *req, struct json_object *obj, void *arg);` — it is a type of JSON-RPC registered methods (callbacks in implementation)
-
-`typedef void (*json_rpc_result)(struct json_rpc *jr, struct json_object *obj, void *arg);` — callbacks of this types invoked after processing JSON-RPC response
+`typedef void (*json_rpc_result)(struct json_rpc *jr, struct json_object *obj, void *arg);` — callbacks of this type are invoked after processing JSON-RPC response.
 
 `struct json_rpc *json_rpc_new();`
 
 `void json_rpc_free(struct json_rpc *jr);`
 
-these function deals with main json_rpc structure
+these function deals with main `json_rpc` structure
 
 `int json_rpc_add_method(struct json_rpc *jr, char *name, json_rpc_method method, void *arg);`
 
@@ -101,17 +100,18 @@ adding/removing registered callbacks that invoked by name from JSON-RPC requests
 
 methods that deal with received JSON-RPC responses
 
-###3. JSON-RPC transport functions
-LibJSONRPC has three out-of-the-box kinds of transport — TCP (maybe with TLS/SSL), HTTP (maybe HTTPS) and WebSocket
+### 3. JSON-RPC transport functions
 
-`struct json_rpc_tt;` — structure, that saves information about choosen transport and linked json_rpc structure
+LibJSONRPC has three out-of-the-box kinds of transport — TCP (maybe with TLS/SSL), HTTP (maybe HTTPS) and WebSocket.
+
+`struct json_rpc_tt;` — structure, that saves information about chosen transport and linked `json_rpc` structure
 
 `struct json_rpc_tt *json_rpc_tt_ws_new(struct json_rpc *jr, struct ws_connection *conn, ws_error_cb e_cb, void *arg);` — create json-rpc transport structure for web-socket connection
 
-`struct json_rpc_tt *json_rpc_tt_tcp_new(struct json_rpc *jr, struct bufevent *bufev, everrcb ecb, void *arg);` — for tcp connection (via libevent0's bufevents)
+`struct json_rpc_tt *json_rpc_tt_tcp_new(struct json_rpc *jr, struct bufevent *bufev, everrcb ecb, void *arg);` — for TCP connection (via libevent0's bufevents)
 
-`struct json_rpc_tt *json_rpc_tt_http_new(struct json_rpc *jr, struct evhttp *eh, char *uri);` — for http connection (via libevent0's evhttp)
+`struct json_rpc_tt *json_rpc_tt_http_new(struct json_rpc *jr, struct evhttp *eh, char *uri);` — for HTTP connection (via libevent0's evhttp)
 
-`int json_rpc_tt_send(struct json_rpc_tt *jt, struct json_object *req, json_rpc_result res_cb, void *arg);` — asynchronous sending of json-rpc request and invoking `res_cb` after receiving json-rpc response
+`int json_rpc_tt_send(struct json_rpc_tt *jt, struct json_object *req, json_rpc_result res_cb, void *arg);` — asynchronous sending of JSON-RPC request and invoking `res_cb` after receiving `json-rpc` response.
 
-`void json_rpc_tt_free(struct json_rpc_tt *jt);` — destroys json_rpc_tt structure
+`void json_rpc_tt_free(struct json_rpc_tt *jt);` — destroys `json_rpc_tt` structure.
